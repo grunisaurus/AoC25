@@ -2,7 +2,6 @@ package main
 
 import (
 	"AoC25/utils"
-	"strings"
 	"strconv"
 	"fmt"
 )
@@ -27,14 +26,14 @@ func main() {
 	counter := 0
 
 	for _, line := range lines {
-		begin := strings.Split(line, "")[0]
-		end, _ := strconv.Atoi(strings.Split(line, begin)[1])
+		begin := line[0]
+		end, _ := strconv.Atoi(line[1:])
 
 		fmt.Println("current: " + strconv.Itoa(current) + ", line: " + line)
 
-		if begin == "L" {
+		if begin == 'L' {
 			current = add(current, -end)
-		} else if begin == "R" {
+		} else if begin == 'R' {
 			current = add (current, end)
 		}
 
